@@ -40,18 +40,15 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = 'Creating...';
       btn.disabled = true;
       
-      const response = await fetch('/api/rooms', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ deckType })
-      });
+      // Generate a random room ID (similar to what server did)
+      const roomId = Math.random().toString(16).substring(2, 10);
       
-      if (response.ok) {
-        const data = await response.json();
-        window.location.href = `/game.html?room=${data.roomId}`;
-      } else {
-        throw new Error('Failed to create room');
-      }
+      // Store initial deck type in local storage so game.js knows what to set if it's the first one
+      localStorage.setItem(`room_deck_${roomId}`, deckType);
+      
+      const basePath = import.meta.env.BASE_URL || '/';
+      window.location.href = `${basePath}game.html?room=${roomId}`;
+      
     } catch (err) {
       console.error(err);
       alert('Error creating room. Please try again.');

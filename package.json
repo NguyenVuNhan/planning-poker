@@ -3,15 +3,14 @@
   "version": "1.0.0",
   "description": "Planning Poker Online Clone",
   "scripts": {
-    "dev": "concurrently \"vite\" \"node server/index.js\"",
+    "dev": "vite",
     "build": "vite build",
-    "start": "node server/index.js"
+    "start": "vite preview"
   },
   "dependencies": {
-    "ws": "^8.x"
+    "@supabase/supabase-js": "^2.45.4"
   },
   "devDependencies": {
-    "concurrently": "^8.x",
     "vite": "^5.x"
   }
 }
