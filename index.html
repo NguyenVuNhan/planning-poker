@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planning Poker Online</title>
+  <meta name="description" content="Make estimates with your remote teammates with this simple and powerful app. Play in realtime." />
+  <link rel="stylesheet" href="/src/styles/index.css" />
+  <link rel="stylesheet" href="/src/styles/landing.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <path d="M12 8v8"></path>
+        <path d="M8 12h8"></path>
+      </svg>
+      <span>Planning Poker</span>
+    </div>
+    <div class="nav-links">
+      <button id="theme-toggle" class="btn btn-outline">Toggle Theme</button>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-content">
+      <h1>Estimate tasks with your team in real-time</h1>
+      <p class="subtitle">A free, simple, and powerful planning poker tool for Agile and Scrum teams. No sign-up required.</p>
+      
+      <div class="create-room-card">
+        <form id="create-room-form">
+          <div class="form-group">
+            <label for="display-name">Your display name</label>
+            <input type="text" id="display-name" placeholder="e.g. John Doe" required maxlength="20" />
+          </div>
+          
+          <div class="form-group">
+            <label for="deck-type">Voting system</label>
+            <select id="deck-type">
+              <option value="fibonacci">Fibonacci (0, 1, 2, 3, 5, 8, 13...)</option>
+              <option value="tshirt">T-Shirt Sizes (XS, S, M, L, XL...)</option>
+              <option value="powers">Powers of 2 (0, 1, 2, 4, 8...)</option>
+              <option value="sequential">Sequential (0, 1, 2, 3...)</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-large" id="start-btn">
+            Start Free Game
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="floating-cards">
+        <div class="f-card f-card-1">5</div>
+        <div class="f-card f-card-2">8</div>
+        <div class="f-card f-card-3">13</div>
+      </div>
+    </div>
+  </main>
+
+  <section class="features">
+    <div class="feature">
+      <div class="feature-icon">🚀</div>
+      <h3>Instant Access</h3>
+      <p>No login or registration required. Just create a room and share the link with your team.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">👀</div>
+      <h3>Unbiased Estimation</h3>
+      <p>Votes are hidden until everyone has decided, preventing anchoring bias.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <h3>Works Everywhere</h3>
+      <p>Fully responsive design works beautifully on desktop, tablet, and mobile devices.</p>
+    </div>
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

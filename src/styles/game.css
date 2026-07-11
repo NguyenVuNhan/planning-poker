@@ -1,0 +1,370 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background-color: var(--color-background-elevated);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 400px;
+}
+
+.modal h2 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-background-elevated);
+}
+
+.game-board {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.table-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  gap: 2rem;
+}
+
+.players-row {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 120px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.players-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  min-width: 100px;
+}
+
+.table-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 2rem;
+}
+
+.poker-table {
+  background-color: var(--color-background-elevated);
+  border: 4px solid var(--color-border);
+  border-radius: 60px;
+  width: 100%;
+  max-width: 500px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+  position: relative;
+}
+
+.topic-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed var(--color-border);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.5rem;
+  margin-bottom: 2rem;
+  color: var(--color-text);
+  width: 100%;
+  max-width: 300px;
+}
+
+.topic-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-primary);
+}
+
+.table-controls {
+  display: flex;
+  gap: 1rem;
+}
+
+.results-container {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.game-footer {
+  padding: 1.5rem;
+  background-color: var(--color-background-elevated);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.02);
+}
+
+.deck-container {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+  /* hide scrollbar */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.deck-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Card Component */
+.card-wrapper {
+  perspective: 1000px;
+  width: 60px;
+  height: 90px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.card-wrapper:hover {
+  transform: translateY(-10px);
+}
+
+.card-wrapper.selected {
+  transform: translateY(-20px);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card-wrapper.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+.card-front {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  /* Striped pattern for back of card */
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 5px,
+    rgba(57, 147, 255, 0.1) 5px,
+    rgba(57, 147, 255, 0.1) 10px
+  );
+}
+
+.card-back {
+  background-color: var(--color-background-elevated);
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  transform: rotateY(180deg);
+}
+
+.card-wrapper.selected .card-back {
+  border-color: var(--color-primary);
+  border-width: 2px;
+}
+
+/* Player Seat Component */
+.player-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+}
+
+.player-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.player-name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.player-vote-status {
+  width: 30px;
+  height: 45px;
+  border-radius: 4px;
+  background-color: var(--color-border);
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-background-elevated);
+  color: var(--color-primary);
+}
+
+.player-vote-status.voted {
+  background-color: var(--color-primary-light);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(57, 147, 255, 0.1) 3px,
+    rgba(57, 147, 255, 0.1) 6px
+  );
+}
+
+.player-vote-status.revealed {
+  background-color: var(--color-background-elevated);
+  border-color: var(--color-primary);
+}
+
+/* Results Chart Component */
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.chart-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chart-label {
+  width: 30px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.chart-bar-wrapper {
+  flex: 1;
+  height: 24px;
+  background-color: var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  background-color: var(--color-primary);
+  border-radius: 12px;
+  transition: width 0.5s ease-out;
+}
+
+.chart-value {
+  width: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--color-primary);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--color-text-subtle);
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .table-center {
+    flex-direction: column;
+  }
+  .players-column {
+    flex-direction: row;
+  }
+  .poker-table {
+    border-radius: 20px;
+    padding: 1rem;
+  }
+}

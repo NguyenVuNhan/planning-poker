@@ -1,0 +1,200 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+  gap: 4rem;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: var(--color-text-subtle);
+  margin-bottom: 2.5rem;
+}
+
+.create-room-card {
+  background-color: var(--color-background-elevated);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.btn-large {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.125rem;
+  border-radius: var(--radius-md);
+}
+
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  height: 400px;
+}
+
+.floating-cards {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.f-card {
+  position: absolute;
+  width: 100px;
+  height: 140px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary-light);
+  animation: float 6s ease-in-out infinite;
+}
+
+[data-theme='dark'] .f-card {
+  background: var(--color-background-elevated);
+  border-color: var(--color-border);
+}
+
+.f-card-1 {
+  top: 10%;
+  left: 20%;
+  transform: rotate(-15deg);
+  animation-delay: 0s;
+}
+
+.f-card-2 {
+  top: 30%;
+  left: 50%;
+  transform: rotate(5deg);
+  animation-delay: 2s;
+  width: 120px;
+  height: 168px;
+  font-size: 3rem;
+  z-index: 2;
+}
+
+.f-card-3 {
+  top: 50%;
+  left: 30%;
+  transform: rotate(20deg);
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(var(--rotation, 0deg)); }
+  50% { transform: translateY(-20px) rotate(var(--rotation, 0deg)); }
+  100% { transform: translateY(0px) rotate(var(--rotation, 0deg)); }
+}
+
+.f-card-1 { --rotation: -15deg; }
+.f-card-2 { --rotation: 5deg; }
+.f-card-3 { --rotation: 20deg; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 4rem auto 6rem;
+  padding: 0 2rem;
+}
+
+.feature {
+  background-color: var(--color-background-elevated);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition-fast);
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature h3 {
+  margin-bottom: 0.5rem;
+}
+
+.feature p {
+  color: var(--color-text-subtle);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    margin: 2rem auto;
+  }
+  
+  .hero-content {
+    max-width: 100%;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-visual {
+    display: none;
+  }
+  
+  .form-group {
+    text-align: left;
+  }
+}
