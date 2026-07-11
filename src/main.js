@@ -40,7 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = 'Creating...';
       btn.disabled = true;
       
-      const response = await fetch('/api/rooms', {
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+      const response = await fetch(`${backendUrl}/api/rooms`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ deckType })
@@ -48,7 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
       
       if (response.ok) {
         const data = await response.json();
-        window.location.href = `/game.html?room=${data.roomId}`;
+        // Include base path dynamically for github pages
+        const basePath = import.meta.env.BASE_URL || '/';
+        window.location.href = `${basePath}game.html?room=${data.roomId}`;
       } else {
         throw new Error('Failed to create room');
       }
