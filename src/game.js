@@ -43,10 +43,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const urlParams = new URLSearchParams(window.location.search);
   const roomId = urlParams.get('room');
 
+  // Check if room exists
+  const backendUrl = import.meta.env.VITE_BACKEND_URL || '';
+  const basePath = import.meta.env.BASE_URL || '/';
+
   if (!roomId) {
-    window.location.href = '/';
+    window.location.href = basePath;
     return;
   }
+
+  fetch(`${backendUrl}/api/rooms/${roomId}`)
+    .then(res => res.json())
+    .then(data => {
+      if (!data.exists) {
+        alert('Room not found or has expired.');
+        window.location.href = basePath;
+      }
+    })
+    .catch(() => {
+      // Ignore if server is offline, ws will fail anyway
+    });
 
   // --- Initialization ---
   
@@ -67,19 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (savedName) {
     joinName.value = savedName;
   }
-
-  // Check if room exists
-  fetch(`/api/rooms/${roomId}`)
-    .then(res => res.json())
-    .then(data => {
-      if (!data.exists) {
-        alert('Room not found or has expired.');
-        window.location.href = '/';
-      }
-    })
-    .catch(() => {
-      // Ignore if server is offline, ws will fail anyway
-    });
 
   // --- Event Listeners ---
   
@@ -131,9 +134,19 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- WebSocket Logic ---
 
   function connectWebSocket(name, isSpectator) {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    // When using vite proxy, window.location.host includes the vite port
-    wsClient = new WSClient(`${protocol}//${window.location.host}/ws`);
+    let wsUrl;
+    const backendUrl = import.meta.env.VITE_BACKEND_URL;
+    
+    if (backendUrl) {
+      // If we have a backend URL, convert http to ws
+      wsUrl = backendUrl.replace(/^http/, 'ws') + '/ws';
+    } else {
+      // Fallback to relative host (e.g., local Vite proxy)
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      wsUrl = `${protocol}//${window.location.host}/ws`;
+    }
+    
+    wsClient = new WSClient(wsUrl);
     
     wsClient.on('open', () => {
       wsClient.send({
