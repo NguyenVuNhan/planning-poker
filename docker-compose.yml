@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  planning-poker:
+    build: .
+    container_name: planning-poker
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+    environment:
+      - PORT=3001
+      - NODE_ENV=production

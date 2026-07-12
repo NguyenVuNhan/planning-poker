@@ -1,9 +1,8 @@
-import { RoomClient } from './utils/supabase.js';
+import { WSClient } from './utils/websocket.js';
 import { decks } from './utils/decks.js';
 import { createCard } from './components/Card.js';
 import { createPlayerSeat } from './components/PlayerSeat.js';
 import { createResultsChart } from './components/ResultsChart.js';
-import { generateColor, getInitials } from './utils/avatars.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // --- DOM Elements ---
@@ -27,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const rightColumn = document.getElementById('players-right');
 
   // --- State ---
-  let roomClient = null;
+  let wsClient = null;
   let myId = localStorage.getItem('playerId');
   if (!myId) {
     myId = Math.random().toString(36).substring(2, 10);
@@ -38,14 +37,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let myVote = null;
   let isRevealed = false;
   let amISpectator = false;
+  let isModerator = false; // First player is moderator (simplification)
 
   // Get Room ID from URL
   const urlParams = new URLSearchParams(window.location.search);
   const roomId = urlParams.get('room');
-  const basePath = import.meta.env.BASE_URL || '/';
 
   if (!roomId) {
-    window.location.href = basePath;
+    window.location.href = '/';
     return;
   }
 
@@ -69,6 +68,19 @@ document.addEventListener('DOMContentLoaded', () => {
     joinName.value = savedName;
   }
 
+  // Check if room exists
+  fetch(`/api/rooms/${roomId}`)
+    .then(res => res.json())
+    .then(data => {
+      if (!data.exists) {
+        alert('Room not found or has expired.');
+        window.location.href = '/';
+      }
+    })
+    .catch(() => {
+      // Ignore if server is offline, ws will fail anyway
+    });
+
   // --- Event Listeners ---
   
   joinForm.addEventListener('submit', (e) => {
@@ -82,24 +94,28 @@ document.addEventListener('DOMContentLoaded', () => {
     joinOverlay.classList.add('hidden');
     gameContainer.classList.remove('hidden');
     
-    connectSupabase(name, amISpectator);
+    connectWebSocket(name, amISpectator);
   });
 
   topicInput.addEventListener('change', (e) => {
-    if (roomClient) {
-      roomClient.updateTopic(e.target.value);
+    if (wsClient) {
+      wsClient.send({
+        type: 'update_topic',
+        roomId,
+        payload: { topic: e.target.value }
+      });
     }
   });
 
   revealBtn.addEventListener('click', () => {
-    if (roomClient) {
-      roomClient.reveal();
+    if (wsClient) {
+      wsClient.send({ type: 'reveal', roomId });
     }
   });
 
   resetBtn.addEventListener('click', () => {
-    if (roomClient) {
-      roomClient.reset();
+    if (wsClient) {
+      wsClient.send({ type: 'reset', roomId });
     }
   });
 
@@ -112,35 +128,35 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   });
 
-  // --- Supabase Logic ---
+  // --- WebSocket Logic ---
 
-  function connectSupabase(name, isSpectator) {
-    const playerInfo = {
-      id: myId,
-      name: name,
-      vote: null,
-      isSpectator: isSpectator,
-      color: generateColor(name),
-      initials: getInitials(name),
-      connected: true
-    };
+  function connectWebSocket(name, isSpectator) {
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    // When using vite proxy, window.location.host includes the vite port
+    wsClient = new WSClient(`${protocol}//${window.location.host}/ws`);
     
-    roomClient = new RoomClient(roomId, playerInfo);
-    
-    roomClient.on('open', () => {
-      // If we are the creator (have deck type in storage), broadcast it
-      const savedDeckType = localStorage.getItem(`room_deck_${roomId}`);
-      if (savedDeckType) {
-        roomClient.changeDeck(savedDeckType);
-        localStorage.removeItem(`room_deck_${roomId}`);
+    wsClient.on('open', () => {
+      wsClient.send({
+        type: 'join',
+        roomId,
+        payload: {
+          id: myId,
+          name: name,
+          isSpectator: isSpectator
+        }
+      });
+    });
+
+    wsClient.on('message', (msg) => {
+      if (msg.type === 'state') {
+        renderState(msg.state);
+      } else if (msg.type === 'error') {
+        alert(msg.message);
+        window.location.href = '/';
       }
     });
 
-    roomClient.on('state', (state) => {
-      renderState(state);
-    });
-
-    roomClient.connect();
+    wsClient.connect();
   }
 
   // --- Rendering ---
